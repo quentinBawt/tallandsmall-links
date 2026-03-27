@@ -132,10 +132,73 @@
       font-size: 0.7rem;
       color: rgba(255,255,255,0.2);
     }
+
+    /* Auth gate */
+    .auth-gate {
+      width: 100%;
+      max-width: 360px;
+      text-align: center;
+    }
+    .auth-gate h2 {
+      font-size: 1.3rem;
+      margin-bottom: 0.4rem;
+    }
+    .auth-gate .auth-sub {
+      font-size: 0.85rem;
+      color: rgba(255,255,255,0.5);
+      margin-bottom: 1.5rem;
+    }
+    .auth-gate input {
+      width: 100%;
+      padding: 0.8rem 1rem;
+      margin-bottom: 0.7rem;
+      border: 1px solid rgba(255,255,255,0.2);
+      border-radius: 10px;
+      background: rgba(255,255,255,0.08);
+      color: #fff;
+      font-size: 0.95rem;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+    .auth-gate input::placeholder { color: rgba(255,255,255,0.35); }
+    .auth-gate input:focus { border-color: rgba(102,126,234,0.6); }
+    .auth-gate button {
+      width: 100%;
+      padding: 0.85rem;
+      border: none;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #667eea, #764ba2);
+      color: #fff;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: opacity 0.2s;
+      margin-top: 0.3rem;
+    }
+    .auth-gate button:hover { opacity: 0.9; }
+    .auth-gate .auth-error {
+      color: #ff6b6b;
+      font-size: 0.82rem;
+      margin-top: 0.7rem;
+      display: none;
+    }
+    .content-hidden { display: none; }
   </style>
 </head>
 <body>
-  <div class="container">
+  <div class="auth-gate" id="authGate">
+    <div class="avatar">T&S</div>
+    <h2>TallAndSmall</h2>
+    <p class="auth-sub">Enter credentials to continue</p>
+    <form id="authForm" onsubmit="return handleAuth(event)">
+      <input type="text" id="authUser" placeholder="Username" autocomplete="username" required>
+      <input type="password" id="authPass" placeholder="Password" autocomplete="current-password" required>
+      <button type="submit">Enter</button>
+    </form>
+    <p class="auth-error" id="authError">Incorrect username or password</p>
+  </div>
+
+  <div class="container content-hidden" id="mainContent">
     <div class="avatar">T&S</div>
     <h1>TallAndSmall</h1>
     <p class="tagline">Big difference. Bigger chemistry.</p>
@@ -165,5 +228,34 @@
     <p class="age-notice">18+ only. By clicking any link you confirm you are of legal age.</p>
     <p class="footer">&copy; TallAndSmall</p>
   </div>
+
+  <script>
+    const H = 'ec810defe4eff363d76987160c87996bf336e05ccb22e99a9bbf0fefdcff9cfc';
+
+    async function sha256(str) {
+      const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(str));
+      return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, '0')).join('');
+    }
+
+    if (sessionStorage.getItem('ts_auth') === H) {
+      document.getElementById('authGate').style.display = 'none';
+      document.getElementById('mainContent').classList.remove('content-hidden');
+    }
+
+    async function handleAuth(e) {
+      e.preventDefault();
+      const user = document.getElementById('authUser').value;
+      const pass = document.getElementById('authPass').value;
+      const hash = await sha256(user + ':' + pass);
+
+      if (hash === H) {
+        sessionStorage.setItem('ts_auth', H);
+        document.getElementById('authGate').style.display = 'none';
+        document.getElementById('mainContent').classList.remove('content-hidden');
+      } else {
+        document.getElementById('authError').style.display = 'block';
+      }
+    }
+  </script>
 </body>
 </html>
