@@ -132,34 +132,93 @@
       font-size: 0.7rem;
       color: rgba(255,255,255,0.2);
     }
+
+    /* Auth gate */
+    .auth-gate {
+      width: 100%;
+      max-width: 360px;
+      text-align: center;
+    }
+    .auth-gate h2 {
+      font-size: 1.3rem;
+      margin-bottom: 0.4rem;
+    }
+    .auth-gate .auth-sub {
+      font-size: 0.85rem;
+      color: rgba(255,255,255,0.5);
+      margin-bottom: 1.5rem;
+    }
+    .auth-gate input {
+      width: 100%;
+      padding: 0.8rem 1rem;
+      margin-bottom: 0.7rem;
+      border: 1px solid rgba(255,255,255,0.2);
+      border-radius: 10px;
+      background: rgba(255,255,255,0.08);
+      color: #fff;
+      font-size: 0.95rem;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+    .auth-gate input::placeholder { color: rgba(255,255,255,0.35); }
+    .auth-gate input:focus { border-color: rgba(102,126,234,0.6); }
+    .auth-gate button {
+      width: 100%;
+      padding: 0.85rem;
+      border: none;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #667eea, #764ba2);
+      color: #fff;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: opacity 0.2s;
+      margin-top: 0.3rem;
+    }
+    .auth-gate button:hover { opacity: 0.9; }
+    .auth-gate .auth-error {
+      color: #ff6b6b;
+      font-size: 0.82rem;
+      margin-top: 0.7rem;
+      display: none;
+    }
+    .content-hidden { display: none; }
   </style>
 </head>
 <body>
-  <div class="container">
+  <div class="auth-gate" id="authGate">
+    <div class="avatar">T&S</div>
+    <h2>TallAndSmall</h2>
+    <p class="auth-sub">Enter credentials to continue</p>
+    <form id="authForm" onsubmit="return handleAuth(event)">
+      <input type="text" id="authUser" placeholder="Username" autocomplete="username" required>
+      <input type="password" id="authPass" placeholder="Password" autocomplete="current-password" required>
+      <button type="submit">Enter</button>
+    </form>
+    <p class="auth-error" id="authError">Incorrect username or password</p>
+  </div>
+
+  <div class="container content-hidden" id="mainContent">
     <div class="avatar">T&S</div>
     <h1>TallAndSmall</h1>
     <p class="tagline">Big difference. Bigger chemistry.</p>
 
     <div class="links">
-      <!-- OnlyFans — REPLACE href with your actual OF URL -->
       <a href="https://onlyfans.com/tallandsmall" class="link-btn of" target="_blank" rel="noopener">
         <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.477 2 2 6.477 2 12s4.477 10 10 10 10-4.477 10-10S17.523 2 12 2zm0 3a3.5 3.5 0 110 7 3.5 3.5 0 010-7zm0 4.5a1 1 0 100-2 1 1 0 000 2z"/></svg>
         OnlyFans — Subscribe
       </a>
 
-      <!-- Reddit — REPLACE href with your Reddit profile URL -->
       <a href="https://reddit.com/user/TallAndSmall" class="link-btn reddit" target="_blank" rel="noopener">
         <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 0A12 12 0 000 12a12 12 0 0012 12 12 12 0 0012-12A12 12 0 0012 0zm5.01 13.38c.15.36.23.75.23 1.14 0 2.88-3.37 5.22-7.52 5.22s-7.52-2.34-7.52-5.22c0-.39.08-.78.23-1.14a1.58 1.58 0 01-.65-1.28c0-.87.71-1.58 1.58-1.58.42 0 .81.17 1.09.44a9.17 9.17 0 014.34-1.33l.83-3.92a.33.33 0 01.4-.26l2.77.58a1.13 1.13 0 012.06.52 1.13 1.13 0 01-2.13.52l-2.46-.52-.74 3.49a9.1 9.1 0 014.22 1.33c.28-.28.67-.44 1.09-.44.87 0 1.58.71 1.58 1.58 0 .51-.24.97-.65 1.28zM9.24 12.72a1.38 1.38 0 100 2.76 1.38 1.38 0 000-2.76zm5.52 0a1.38 1.38 0 100 2.76 1.38 1.38 0 000-2.76zm-5.07 4.4a.3.3 0 01-.04-.42.3.3 0 01.42-.04c.74.56 1.74.87 2.83.87s2.08-.31 2.83-.87a.3.3 0 01.42.04.3.3 0 01-.04.42c-.86.65-1.96 1-3.2 1s-2.35-.35-3.22-1z"/></svg>
         Reddit
       </a>
 
-      <!-- Twitter/X — REPLACE href with your Twitter profile URL -->
       <a href="https://x.com/TallAndSmall" class="link-btn twitter" target="_blank" rel="noopener">
         <svg viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
         Twitter / X
       </a>
 
-      <!-- TikTok — REPLACE href with your TikTok profile URL -->
       <a href="https://tiktok.com/@TallAndSmall" class="link-btn tiktok" target="_blank" rel="noopener">
         <svg viewBox="0 0 24 24" fill="currentColor"><path d="M19.59 6.69a4.83 4.83 0 01-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 01-2.88 2.5 2.89 2.89 0 01-2.89-2.89 2.89 2.89 0 012.89-2.89c.28 0 .54.04.79.1v-3.5a6.37 6.37 0 00-.79-.05A6.34 6.34 0 003.15 15.2a6.34 6.34 0 0010.86 4.48V13a8.28 8.28 0 005.58 2.16v-3.45a4.85 4.85 0 01-3.77-1.25V6.69h3.77z"/></svg>
         TikTok
@@ -169,5 +228,34 @@
     <p class="age-notice">18+ only. By clicking any link you confirm you are of legal age.</p>
     <p class="footer">&copy; TallAndSmall</p>
   </div>
+
+  <script>
+    const H = 'ec810defe4eff363d76987160c87996bf336e05ccb22e99a9bbf0fefdcff9cfc';
+
+    async function sha256(str) {
+      const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(str));
+      return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, '0')).join('');
+    }
+
+    if (sessionStorage.getItem('ts_auth') === H) {
+      document.getElementById('authGate').style.display = 'none';
+      document.getElementById('mainContent').classList.remove('content-hidden');
+    }
+
+    async function handleAuth(e) {
+      e.preventDefault();
+      const user = document.getElementById('authUser').value;
+      const pass = document.getElementById('authPass').value;
+      const hash = await sha256(user + ':' + pass);
+
+      if (hash === H) {
+        sessionStorage.setItem('ts_auth', H);
+        document.getElementById('authGate').style.display = 'none';
+        document.getElementById('mainContent').classList.remove('content-hidden');
+      } else {
+        document.getElementById('authError').style.display = 'block';
+      }
+    }
+  </script>
 </body>
 </html>
